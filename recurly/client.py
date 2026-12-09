@@ -5637,7 +5637,7 @@ class Client(BaseClient):
         ----------
 
         dunning_campaign_id : str
-            Dunning Campaign ID, e.g. `e28zov4fw0v2`.
+            Dunning Campaign ID or code. For ID no prefix is used e.g. `e28zov4fw0v2`. For code use prefix `code-`, e.g. `code-bob`.
 
         Keyword Arguments
         -----------------
@@ -5661,7 +5661,7 @@ class Client(BaseClient):
         ----------
 
         dunning_campaign_id : str
-            Dunning Campaign ID, e.g. `e28zov4fw0v2`.
+            Dunning Campaign ID or code. For ID no prefix is used e.g. `e28zov4fw0v2`. For code use prefix `code-`, e.g. `code-bob`.
         body : dict
             The request body. It should follow the schema of DunningCampaignUpdate.
 
@@ -5687,7 +5687,7 @@ class Client(BaseClient):
         ----------
 
         dunning_campaign_id : str
-            Dunning Campaign ID, e.g. `e28zov4fw0v2`.
+            Dunning Campaign ID or code. For ID no prefix is used e.g. `e28zov4fw0v2`. For code use prefix `code-`, e.g. `code-bob`.
 
         Keyword Arguments
         -----------------
@@ -5725,7 +5725,7 @@ class Client(BaseClient):
         ----------
 
         dunning_campaign_id : str
-            Dunning Campaign ID, e.g. `e28zov4fw0v2`.
+            Dunning Campaign ID or code. For ID no prefix is used e.g. `e28zov4fw0v2`. For code use prefix `code-`, e.g. `code-bob`.
         body : dict
             The request body. It should follow the schema of DunningCampaignsBulkUpdate.
 
