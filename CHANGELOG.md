@@ -1,5 +1,16 @@
 # Changelog
 
+## [4.81.0](https://github.com/recurly/recurly-client-python/tree/4.81.0) (2026-12-09)
+
+[Full Changelog](https://github.com/recurly/recurly-client-python/compare/4.80.0...4.81.0)
+
+
+**Merged Pull Requests**
+
+- Generated Latest Changes for v2021-02-25 [#759](https://github.com/recurly/recurly-client-python/pull/759) ([recurly-integrations](https://github.com/recurly-integrations))
+
+
+
 ## [4.80.0](https://github.com/recurly/recurly-client-python/tree/4.80.0) (2026-10-30)
 
 [Full Changelog](https://github.com/recurly/recurly-client-python/compare/4.79.0...4.80.0)
