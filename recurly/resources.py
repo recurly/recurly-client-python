@@ -1039,12 +1039,16 @@ class CouponRedemption(Resource):
         Created at
     currency : str
         3-letter ISO 4217 currency code.
+    discount_period_ends_at : datetime
+        The end of the current discount period for a draw_down application mode coupon with a time-limited duration. Null when the coupon does not use the draw_down application mode with a time-limited duration.
     discounted : float
         The amount that was discounted upon the application of the coupon, formatted with the currency.
     id : str
         Coupon Redemption ID
     object : str
         Will always be `coupon`.
+    remaining_discount : float
+        The remaining discount budget of a draw_down application mode coupon, formatted with the currency. Null when the coupon does not use the draw_down application mode or its budget resets each billing period.
     remaining_duration : CouponRedemptionRemainingDuration
     removed_at : datetime
         The date and time the redemption was removed from the account (un-redeemed).
@@ -1063,9 +1067,11 @@ class CouponRedemption(Resource):
         "coupon": "Coupon",
         "created_at": datetime,
         "currency": str,
+        "discount_period_ends_at": datetime,
         "discounted": float,
         "id": str,
         "object": str,
+        "remaining_discount": float,
         "remaining_duration": "CouponRedemptionRemainingDuration",
         "removed_at": datetime,
         "state": str,
@@ -1095,6 +1101,10 @@ class Coupon(Resource):
     discount : CouponDiscount
         Details of the discount a coupon applies. Will contain a `type`
         property and one of the following properties: `percent`, `fixed`, `trial`.
+    discount_application_mode : str
+        How the discount applies over the life of a redemption.
+    discount_periods : int
+        Number of discount periods for draw-down application mode with a time-limited duration. Required when discount_application_mode is draw_down and the duration is temporal. Minimum 1, maximum 9999.
     duration : str
         - "single_use" coupons applies to the first invoice only.
         - "temporal" coupons will apply to invoices for the duration determined by the `temporal_unit` and `temporal_amount` attributes.
@@ -1155,6 +1165,8 @@ class Coupon(Resource):
         "coupon_type": str,
         "created_at": datetime,
         "discount": "CouponDiscount",
+        "discount_application_mode": str,
+        "discount_periods": int,
         "duration": str,
         "expired_at": datetime,
         "free_trial_amount": int,
@@ -1837,12 +1849,16 @@ class CouponRedemptionMini(Resource):
     coupon : CouponMini
     created_at : datetime
         Created at
+    discount_period_ends_at : datetime
+        The end of the current discount period for a draw_down application mode coupon with a time-limited duration. Null when the coupon does not use the draw_down application mode with a time-limited duration.
     discounted : float
         The amount that was discounted upon the application of the coupon, formatted with the currency.
     id : str
         Coupon Redemption ID
     object : str
         Will always be `coupon`.
+    remaining_discount : float
+        The remaining discount budget of a draw_down application mode coupon, formatted with the currency. Null when the coupon does not use the draw_down application mode or its budget resets each billing period.
     remaining_duration : CouponRedemptionRemainingDuration
     state : str
         Coupon Redemption state
@@ -1851,9 +1867,11 @@ class CouponRedemptionMini(Resource):
     schema = {
         "coupon": "CouponMini",
         "created_at": datetime,
+        "discount_period_ends_at": datetime,
         "discounted": float,
         "id": str,
         "object": str,
+        "remaining_discount": float,
         "remaining_duration": "CouponRedemptionRemainingDuration",
         "state": str,
     }
